@@ -70,7 +70,9 @@ cov_matrix = np.cov(np.transpose(hand_train_data), rowvar=False)
 # calculating the eigenvectors
 # python cannot automatically only give us the first n eigenvectors like matlab does
 # so we have to do that ourselves
-num_eigen = 5
+accuracies = []
+
+num_eigen = 20
 eigenvalues, eigenvectors = np.linalg.eigh(cov_matrix)
 top_eigenvalues = eigenvalues[::-1][:num_eigen]
 top_eigenvectors = eigenvectors[::-1][:num_eigen]
